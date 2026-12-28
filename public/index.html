@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Staff Rota</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="bar">
+    <strong class="brand">Staff Rota</strong>
+    <div id="who" hidden><span id="who-name"></span> <span id="who-role" class="tag"></span>
+      <button id="sign-out" class="ghost" type="button">Sign out</button></div>
+  </header>
+
+  <main>
+    <p id="message" role="status" aria-live="polite" hidden></p>
+
+    <section id="sign-in" class="card narrow" hidden>
+      <h1>Sign in</h1>
+      <form id="sign-in-form">
+        <label>Email <input name="email" type="email" autocomplete="username" required></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit">Sign in</button>
+        <button id="forgot" class="link" type="button">Forgot password?</button>
+      </form>
+      <p class="hint">Accounts are by invitation only. Ask your director to add you.</p>
+    </section>
+
+    <section id="no-access" class="card narrow" hidden>
+      <h1>No access yet</h1>
+      <p>This account is not on the staff list, or the email is not verified. Ask your director for an invitation.</p>
+    </section>
+
+    <div id="app" hidden>
+      <section class="card">
+        <div class="row">
+          <h1>Week of <span id="week-label"></span></h1>
+          <div class="row week-nav">
+            <button id="prev" class="ghost" type="button" aria-label="Previous week">‹</button>
+            <button id="today" class="ghost" type="button">This week</button>
+            <button id="next" class="ghost" type="button" aria-label="Next week">›</button>
+          </div>
+        </div>
+        <div id="days" class="days" role="group" aria-label="Day"></div>
+        <div class="scroll"><table id="rota"><thead></thead><tbody></tbody></table></div>
+      </section>
+
+      <div class="columns">
+        <section class="card">
+          <h2>My leave</h2>
+          <p><b id="balance">–</b> holiday days left</p>
+          <form id="request-form">
+            <label>Type <select name="type">
+              <option value="holiday">Holiday</option>
+              <option value="sickness">Sickness</option>
+              <option value="lieu">Time in lieu</option>
+            </select></label>
+            <div class="pair">
+              <label>From <input name="from" type="date" required></label>
+              <label>To <input name="to" type="date" required></label>
+            </div>
+            <button type="submit">Send request</button>
+          </form>
+          <ul id="my-requests" class="list"></ul>
+        </section>
+
+        <section id="director" class="card" hidden>
+          <h2>Waiting for a decision</h2>
+          <ul id="pending" class="list"></ul>
+          <h2>Add a staff member</h2>
+          <form id="invite-form">
+            <label>Name <input name="name" maxlength="80" required></label>
+            <label>Email <input name="email" type="email" required></label>
+            <div class="pair">
+              <label>Role <select name="role">
+                <option value="employee">Employee</option>
+                <option value="director">Director</option>
+              </select></label>
+              <label>Holiday days <input name="days" type="number" min="0" max="365" value="25" required></label>
+            </div>
+            <button type="submit">Add and send invite</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

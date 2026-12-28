@@ -1,0 +1,17 @@
+{
+  "name": "staff-rota-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Staff rota and leave demo on Firebase: invite-only logins, two roles, tested security rules.",
+  "scripts": {
+    "test": "firebase emulators:exec --only firestore --project demo-staff-rota \"node --test tests/rules.test.js\"",
+    "dev": "firebase emulators:start --only auth,firestore,hosting --project demo-staff-rota",
+    "seed": "node scripts/seed.js"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "firebase": "^13.5.1",
+    "firebase-tools": "^15.40.0"
+  }
+}

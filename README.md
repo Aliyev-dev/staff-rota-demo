@@ -1,5 +1,7 @@
 # Staff Rota Demo
 
+Live demo: https://staff-rota-demo.web.app (sign-in needed)
+
 A small staff rota and leave app on Firebase. It shows invite-only logins, two roles and tested Firestore security rules. All people in it are made up.
 
 ## What it does
@@ -38,12 +40,14 @@ The demo sign-in details are in `scripts/seed.js`. They exist only in the local 
 ## Deploy
 
 1. In the Firebase console, create a project, a Firestore database and a web app. Turn on **Email/Password** sign-in.
-2. Put your web app's config in `public/firebase-config.js`.
+2. No config to copy: on Firebase Hosting the app loads it from `/__/firebase/init.json`.
 3. Add the first director in the console:
    - Authentication: add a user with the director's email.
    - Firestore: create `staff/{email}` (lowercase email) with `name`, `role: "director"`, `active: true`, and `balances/{email}` with `holidayDays` as a number.
    - The director opens the app and uses **Forgot password?** once. This also verifies the email, which the rules require.
 4. Run `npx firebase login`, then `npx firebase deploy --only firestore:rules,hosting --project YOUR_PROJECT_ID`.
+
+`npm run setup-live` fills this repo's own live demo with made-up people. It asks for the passwords and never stores them.
 
 ## Known limits
 

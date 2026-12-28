@@ -7,7 +7,8 @@
   "scripts": {
     "test": "firebase emulators:exec --only firestore --project demo-staff-rota \"node --test tests/rules.test.js\"",
     "dev": "firebase emulators:start --only auth,firestore,hosting --project demo-staff-rota",
-    "seed": "node scripts/seed.js"
+    "seed": "node scripts/seed.js",
+    "setup-live": "node scripts/setup-live.js"
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^6.0.0",
